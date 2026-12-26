@@ -33,6 +33,7 @@ export default function ProfileDrawer({
 }) {
   const [draft, setDraft] = useState(prefs || DEFAULT_PREFS)
   const [savedNotice, setSavedNotice] = useState(false)
+  const [uploadError, setUploadError] = useState('')
   const [permState, setPermState] = useState(() =>
     typeof window !== 'undefined' && 'Notification' in window
       ? Notification.permission
@@ -93,7 +94,18 @@ export default function ProfileDrawer({
 
   function handleAvatarUpload(e) {
     const file = e.target.files?.[0]
-    if (!file || !file.type.startsWith('image/')) return
+    e.target.value = ''
+    setUploadError('')
+    if (!file) return
+    const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp'])
+    if (!allowedTypes.has(file.type)) {
+      setUploadError('Please upload a JPG, PNG, or WebP image (SVG is blocked for safety).')
+      return
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setUploadError('Image must be 2 MB or smaller.')
+      return
+    }
     const reader = new FileReader()
     reader.onload = () => {
       const img = new Image()
@@ -110,6 +122,7 @@ export default function ProfileDrawer({
         const dataUrl = canvas.toDataURL('image/jpeg', 0.85)
         setDraft((d) => ({ ...d, avatarDataUrl: dataUrl }))
       }
+      img.onerror = () => setUploadError('Could not read that image file.')
       img.src = String(reader.result || '')
     }
     reader.readAsDataURL(file)
@@ -163,7 +176,7 @@ export default function ProfileDrawer({
                   Upload photo
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     onChange={handleAvatarUpload}
                     className="sr-only"
                   />
@@ -183,6 +196,11 @@ export default function ProfileDrawer({
                   </span>
                 )}
               </div>
+              {uploadError && (
+                <p role="alert" className="text-[11px] text-[#f2a2b0] mt-1">
+                  {uploadError}
+                </p>
+              )}
             </div>
           </div>
           <button

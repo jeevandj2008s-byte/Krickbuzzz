@@ -1,3 +1,4 @@
+import logging
 import secrets
 import httpx
 from fastapi import APIRouter, Depends, Request
@@ -21,6 +22,14 @@ from app.schemas import LoginRequest, SignupRequest
 from app.services.ratelimit import login_limiter
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+audit_logger = logging.getLogger("krikbuzz.audit")
+
+
+def _client_ip(request: Request) -> str:
+    forwarded = (request.headers.get("x-forwarded-for") or "").split(",", 1)[0].strip()
+    if forwarded:
+        return forwarded[:64]
+    return request.client.host if request.client else "unknown"
 
 
 class OAuthExchangeRequest(BaseModel):
@@ -51,6 +60,7 @@ async def signup(payload: SignupRequest, session: AsyncSession = Depends(get_ses
     await session.refresh(user)
 
     token = create_access_token(user)
+    audit_logger.info("auth_event=signup_ok user_id=%s role=%s", user.id, user.role)
     return {"token": token, "user": serialize_user(user)}
 
 
@@ -60,18 +70,21 @@ async def login(
     request: Request,
     session: AsyncSession = Depends(get_session),
 ) -> dict:
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)
     key = f"login:{client_ip}:{payload.email}"
     allowed, retry_after = login_limiter.allow(key)
     if not allowed:
+        audit_logger.warning("auth_event=login_rate_limited ip=%s", client_ip)
         raise AppError(429, "RATE_LIMITED", f"Too many login attempts. Retry in {retry_after}s.")
 
     res = await session.execute(select(User).where(User.email == payload.email))
     user = res.scalar_one_or_none()
     if user is None or not await verify_password(payload.password, user.password_hash):
+        audit_logger.warning("auth_event=login_failed ip=%s", client_ip)
         raise AppError(401, "INVALID_CREDENTIALS", "Invalid email or password")
 
     token = create_access_token(user)
+    audit_logger.info("auth_event=login_ok user_id=%s ip=%s", user.id, client_ip)
     return {"token": token, "user": serialize_user(user)}
 
 
@@ -164,6 +177,7 @@ async def oauth_exchange(
     token = create_access_token(user)
     user_out = serialize_user(user)
     avatar = meta.get("avatar_url") or meta.get("picture")
-    if isinstance(avatar, str) and avatar.startswith("http"):
+    if isinstance(avatar, str) and avatar.startswith("https://"):
         user_out["avatar_url"] = avatar
+    audit_logger.info("auth_event=oauth_ok user_id=%s", user.id)
     return {"token": token, "user": user_out}

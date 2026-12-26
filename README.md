@@ -85,21 +85,57 @@ python scripts/load_test.py --url http://127.0.0.1:8000 --clients 50 --duration 
 
 ---
 
-## Environment Variables (`.env.example`)
+## Environment Variables & Constants (`.env.example`)
 
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | Supabase Session pooler URL (`postgresql+asyncpg://...`) |
-| `JWT_SECRET` | Random secret for HS256 JWT signing |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Seeded admin account credentials |
-| `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` | Optional Google OAuth sign-in via Supabase |
-| `GEMINI_API_KEY` / `GEMINI_MODEL` | Tier 1 AI provider |
-| `CF_ACCOUNT_ID` / `CF_API_TOKEN` / `CF_MODEL` | Tier 2 AI provider (Cloudflare Workers AI) |
-| `GROQ_API_KEY` / `GROQ_MODEL` | Tier 3 AI provider |
-| `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` | Tier 4 AI provider |
-| `BALL_INTERVAL_SECONDS` | Demo simulator cadence (default `3`) |
+| Variable | Default | Purpose |
+|---|---|---|
+| `DATABASE_URL` | SQLite local | Supabase Session pooler URL (`postgresql+asyncpg://...`) |
+| `JWT_SECRET` | dev-only | Strong random secret (24+ chars) for HS256 JWT signing |
+| `JWT_EXP_HOURS` | `24` | Access token lifetime in hours |
+| `FORCE_HTTPS` | `false` | Set `true` behind Render/proxy to 307-redirect non-local HTTP → HTTPS |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` | env | Seeded admin account credentials (override default in production) |
+| `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` | optional | Public publishable key only for Google OAuth sign-in |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | optional | Tier 1 AI provider |
+| `CF_ACCOUNT_ID` / `CF_API_TOKEN` / `CF_MODEL` | optional | Tier 2 AI provider (Cloudflare Workers AI) |
+| `GROQ_API_KEY` / `GROQ_MODEL` | optional | Tier 3 AI provider |
+| `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` | optional | Tier 4 AI provider |
+| `BALL_INTERVAL_SECONDS` | `3.0` | Demo simulator cadence (seconds) |
+| `DEMO_OVERS_PER_INNINGS` | `5` | Overs per innings for simulated matches |
+| `AUTO_START_SIMULATOR` | `true` | Auto-start background match simulators on boot |
+| `MAX_CHAT_LENGTH` / `MAX_QUESTION_LENGTH` | `300` / `240` | Input length caps for fan chat and Ask Q&A |
+| `WS_QUEUE_MAXSIZE` | `64` | Bounded per-socket outbound queue before disconnect+replay |
+| `KEEP_GAMES_COUNT` | `3` | Rolling game retention count without resetting `seq` |
 
 > **Never commit `.env`**. It is ignored via `.gitignore`.
+
+---
+
+## Security & Hardening Checklist
+
+### Implemented in Code
+- **Hide API keys & purge secrets**: `.env` and `*.db` are gitignored; `git log` history is clean of leaked secrets.
+- **Public database key only**: Uses `SUPABASE_PUBLISHABLE_KEY` (never `service_role`).
+- **PostgreSQL RLS**: Enabled on all tables in `alembic/versions/0001_initial_schema.py` with no public policies.
+- **Server-side auth & RBAC**: `require_auth` / `require_admin` validate HS256 JWT + DB user record on every protected route.
+- **Password hashing**: `bcrypt` runs off the event loop via `asyncio.to_thread`.
+- **Rate limiting**: Sliding-window limiters on login (`429`) and chat (`5 msgs / 10s`, `429`).
+- **Field tampering blocked**: Pydantic `extra="forbid"` and hardcoded `role="fan"` on signup, Guest demo, and OAuth exchange.
+- **Audit logging**: Structured `krikbuzz.audit` logs (`signup_ok`, `login_ok`, `login_failed`, `login_rate_limited`, `oauth_ok`) without logging passwords or tokens.
+- **Parameterised SQL**: All queries (including Ask the Match) use SQLAlchemy bound parameters.
+- **Input validation & path-traversal guard**: Uniform `400` JSON errors; `serve_spa` enforces `candidate.is_relative_to(dist_root)`.
+- **XSS escaping**: React JSX auto-escapes user text; zero `dangerouslySetInnerHTML`.
+- **Restricted file uploads**: Client avatar uploader allows only `JPG`/`PNG`/`WebP` (SVG blocked), max `2 MB`, re-encoded to `160×160` JPEG.
+- **Trimmed API responses**: `serialize_user` omits `password_hash`; `/api/auth/config` returns public fields only; OAuth `avatar_url` accepts `https://` only.
+- **Security headers**: `security_middleware` sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy: camera=(), geolocation=(), microphone=(self)`, `Content-Security-Policy`, and `Strict-Transport-Security` over HTTPS.
+- **HTTPS redirect & startup warnings**: `FORCE_HTTPS=true` redirects non-local `x-forwarded-proto: http` traffic (`307` → `https://`); startup logs warnings if default `JWT_SECRET` or `ADMIN_PASSWORD` is used with Postgres.
+
+### Deployment To-Do Checklist
+- [ ] Set a strong random `JWT_SECRET` (32+ chars) and unique `ADMIN_PASSWORD` in your host dashboard.
+- [ ] Set `FORCE_HTTPS=true` and `DATABASE_URL=postgresql+asyncpg://...` (Supabase Session pooler).
+- [ ] Set `SUPABASE_URL` + `SUPABASE_PUBLISHABLE_KEY` if enabling Google OAuth, and add your production callback URL in Supabase Auth.
+- [ ] *(Optional)* Add bot protection (Cloudflare Turnstile / hCaptcha) to `/api/auth/signup` and `/api/auth/login`.
+- [ ] *(Optional)* Run `npm audit` and `pip-audit` in CI on every PR (latest local scan: `npm audit --audit-level=high` reported **0 high/critical**; `pip check` reported **no broken requirements**).
+- [ ] *(Optional)* Migrate Bearer JWTs to `HttpOnly; Secure; SameSite=Lax` cookies if you prefer cookie-based sessions with CSRF tokens.
 
 ---
 

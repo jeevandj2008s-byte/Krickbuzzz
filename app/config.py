@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     auto_start_simulator: bool = True
 
     # Safety & operational caps
+    force_https: bool = False
     db_pool_size: int = 5
     db_max_overflow: int = 5
     max_chat_length: int = 300

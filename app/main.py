@@ -3,8 +3,8 @@ import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Query, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Query, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 
@@ -84,6 +84,11 @@ async def seed_initial_data() -> None:
 async def lifespan(_app: FastAPI):
     settings = get_settings()
     try:
+        if not settings.database_url.startswith("sqlite"):
+            if "change-me" in settings.jwt_secret or len(settings.jwt_secret) < 24:
+                logger.warning("security_warning weak_or_default_jwt_secret=true")
+            if settings.admin_password == "AdminPass123!":
+                logger.warning("security_warning default_admin_password=true")
         await seed_initial_data()
         if settings.auto_start_simulator:
             base = settings.ball_interval_seconds
@@ -99,6 +104,40 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="Krikbuzz Live", version="1.0.0", lifespan=lifespan)
 register_error_handlers(app)
+
+CSP_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com data:; "
+    "img-src 'self' data: blob: https:; "
+    "connect-src 'self' ws: wss: https://*.supabase.co; "
+    "frame-ancestors 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'"
+)
+
+
+@app.middleware("http")
+async def security_middleware(request: Request, call_next):
+    settings = get_settings()
+    forwarded_proto = (request.headers.get("x-forwarded-proto") or "").split(",", 1)[0].strip().lower()
+    host = (request.headers.get("host") or "").split(":", 1)[0].lower()
+    is_local = host in {"localhost", "127.0.0.1", "testserver", "::1"}
+
+    if settings.force_https and not is_local and forwarded_proto == "http":
+        https_url = request.url.replace(scheme="https")
+        return RedirectResponse(url=str(https_url), status_code=307)
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), geolocation=(), microphone=(self)"
+    response.headers["Content-Security-Policy"] = CSP_POLICY
+    if forwarded_proto == "https" or request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    return response
 
 
 # Health check MUST NOT query the database or call AI (Render & UptimeRobot keep-awake).
@@ -207,10 +246,11 @@ if WEB_DIST_DIR.is_dir():
 
     @app.get("/{full_path:path}", include_in_schema=False)
     async def serve_spa(full_path: str):
-        candidate = WEB_DIST_DIR / full_path
-        if full_path and candidate.is_file():
+        dist_root = WEB_DIST_DIR.resolve()
+        candidate = (dist_root / full_path).resolve()
+        if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
             return FileResponse(str(candidate))
-        index_file = WEB_DIST_DIR / "index.html"
+        index_file = dist_root / "index.html"
         if index_file.is_file():
             return FileResponse(str(index_file))
         return {"status": "ok", "message": "Krikbuzz Live API running"}
