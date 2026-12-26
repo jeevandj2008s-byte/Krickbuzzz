@@ -15,6 +15,7 @@ logger = logging.getLogger("krikbuzz.llm")
 
 TOTAL_BUDGET_SECONDS = 4.0
 COOLDOWN_SECONDS = 60.0
+CLIENT_ERROR_COOLDOWN_SECONDS = 900.0  # 15 min backoff for 401/403/404 bad model or key
 
 DAILY_CAPS = {
     "moderation": 200,
@@ -122,8 +123,8 @@ class FreeAIRouter:
     def _is_resting(self, name: str, now: float) -> bool:
         return self._rest_until.get(name, 0.0) > now
 
-    def _rest(self, name: str, now: float) -> None:
-        self._rest_until[name] = now + COOLDOWN_SECONDS
+    def _rest(self, name: str, now: float, duration: float = COOLDOWN_SECONDS) -> None:
+        self._rest_until[name] = now + duration
 
     async def chat_completion(
         self,
@@ -188,13 +189,19 @@ class FreeAIRouter:
                         )
                         continue
                     if resp.status_code >= 400:
-                        self._rest(provider.name, time.monotonic())
+                        backoff = (
+                            CLIENT_ERROR_COOLDOWN_SECONDS
+                            if resp.status_code in (401, 403, 404)
+                            else COOLDOWN_SECONDS
+                        )
+                        self._rest(provider.name, time.monotonic(), duration=backoff)
                         logger.warning(
-                            "llm_attempt job=%s provider=%s status=%s latency_ms=%.1f outcome=client_error",
+                            "llm_attempt job=%s provider=%s status=%s latency_ms=%.1f outcome=client_error cooldown_s=%d",
                             job,
                             provider.name,
                             resp.status_code,
                             latency_ms,
+                            int(backoff),
                         )
                         continue
 

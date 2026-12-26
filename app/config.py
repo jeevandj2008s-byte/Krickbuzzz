@@ -61,8 +61,28 @@ class Settings(BaseSettings):
                 break
         if url.startswith("postgresql+asyncpg://"):
             parts = urlsplit(url)
-            query = [(k, v) for k, v in parse_qsl(parts.query) if k != "sslmode"]
-            url = urlunsplit(parts._replace(query=urlencode(query)))
+            new_query: list[tuple[str, str]] = []
+            has_ssl = False
+            for k, v in parse_qsl(parts.query, keep_blank_values=False):
+                kl = k.lower()
+                if kl == "channel_binding":
+                    # asyncpg does not accept libpq's channel_binding parameter (added by Neon).
+                    continue
+                if kl == "sslmode":
+                    if v.lower() in {"require", "verify-ca", "verify-full", "prefer"}:
+                        new_query.append(("ssl", "require"))
+                        has_ssl = True
+                    continue
+                if kl == "ssl":
+                    has_ssl = True
+                new_query.append((k, v))
+            # Avoid duplicate ssl query params if both were present
+            if has_ssl:
+                dedup: dict[str, str] = {}
+                for k, v in new_query:
+                    dedup[k] = v
+                new_query = list(dedup.items())
+            url = urlunsplit(parts._replace(query=urlencode(new_query)))
         return url
 
 
