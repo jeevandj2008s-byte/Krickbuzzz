@@ -4,8 +4,10 @@
 
 Instead of refreshing cluttered scoreboards or chasing broken streams, **Krikbuzz Live** brings four concurrent live matches, ball-by-ball commentary, full batting and bowling scorecards, interactive over tracking, live predictions, moderated fan chat, voice-enabled stat Q&A, and cricket news together into one responsive, offline-capable web app.
 
-- **Live App (works in incognito)**: https://krikbuzz-live.embarko.app
-- **GitHub Repository (public)**: https://github.com/jeevandj2008s-byte/Krickbuzzz
+## Live Deployment
+
+- **Deployed Live App**: **[https://krikbuzz-live.embarko.app](https://krikbuzz-live.embarko.app)** *(public, works in incognito — no login required to browse live matches)*
+- **GitHub Repository**: [https://github.com/jeevandj2008s-byte/Krickbuzzz](https://github.com/jeevandj2008s-byte/Krickbuzzz)
 - **Architecture & Data Model**: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ---
@@ -24,7 +26,7 @@ Instead of refreshing cluttered scoreboards or chasing broken streams, **Krikbuz
 | Cricket news, schedules & watchlist alerts | **Done** | Search, sliding series/category filters, local Wikimedia Commons photos, story reader modal |
 | Auth, Google OAuth & Guest access | **Done** | Email/password (bcrypt), JWT Bearer, optional Supabase Google OAuth, one-click Guest account |
 | Custom profile photo & notification settings | **Done** | Client-side `JPG`/`PNG`/`WebP` (≤ 2 MB) avatar upload, favorite team, browser alert opt-in |
-| Offline PWA & royal black glass UI | **Done** | `vite-plugin-pwa`, offline saved scoreboard, grayish-black fade glass theme, `IBM Plex Sans`/`Mono` |
+| Offline PWA & royal black glass UI | **Done** | `vite-plugin-pwa`, offline saved scoreboard, cursor-tracking grayish-black fade glass theme, `IBM Plex Sans`/`Mono` |
 | Security hardening & CI | **Done** | Security headers/CSP, `FORCE_HTTPS`, audit logs, Postgres RLS, path-traversal guard, green GitHub Actions |
 
 ---
