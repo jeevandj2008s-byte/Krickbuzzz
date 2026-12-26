@@ -393,13 +393,13 @@
   display: none;
 }
 
-/* Global subtle grayish-black fade background across every page */
+/* Global subtle darker grayish-black fade background across every page */
 .app-fade-bg,
 body {
-  background-color: #050507;
+  background-color: #030304;
   background-image:
-    radial-gradient(ellipse 85% 55% at 50% -10%, rgba(110, 114, 124, 0.24) 0%, rgba(34, 35, 40, 0.14) 46%, transparent 78%),
-    linear-gradient(180deg, #1b1c20 0%, #0f0f13 34%, #070709 70%, #030305 100%);
+    radial-gradient(ellipse 80% 48% at 50% -12%, rgba(76, 79, 88, 0.16) 0%, rgba(20, 21, 25, 0.10) 48%, transparent 80%),
+    linear-gradient(180deg, #111215 0%, #09090b 32%, #040406 68%, #000000 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }

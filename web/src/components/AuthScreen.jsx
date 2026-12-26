@@ -88,7 +88,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
           hover={46}
           style={{ minWidth: 0, minHeight: 0, width: '100%', height: '100%' }}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1d1e24]/55 via-[#0b0b0e]/40 to-[#030305]/70" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#121317]/65 via-[#070709]/55 to-black/82" />
       </div>
 
       {/* Glass Top Navbar */}
