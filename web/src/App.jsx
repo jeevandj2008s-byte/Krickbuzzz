@@ -554,7 +554,7 @@ export default function App() {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#15151a] dark:bg-[#050507] text-sm text-[#aaaaaa]">
+      <div className="min-h-screen app-fade-bg flex items-center justify-center text-sm text-[#aaaaaa]">
         Loading Krikbuzz Live...
       </div>
     )
@@ -578,7 +578,7 @@ export default function App() {
   // Dedicated News tab view
   if (viewMode === 'news') {
     return (
-      <div className="min-h-screen bg-[#050507] pb-20 sm:pb-16">
+      <div className="min-h-screen app-fade-bg pb-20 sm:pb-16">
         <TopNavbar
           connStatus={connStatus}
           activeView="news"
@@ -674,7 +674,7 @@ export default function App() {
     })
 
     return (
-      <div className="min-h-screen bg-[#050507] pb-20 sm:pb-16">
+      <div className="min-h-screen app-fade-bg pb-20 sm:pb-16">
         <TopNavbar
           connStatus={connStatus}
           activeView="home"
@@ -1025,7 +1025,7 @@ export default function App() {
 
   // Match centre screen (Figma Frames 1–8 exact order: Navbar -> Title -> Dark Score Banner -> Tabs -> 2-col Content)
   return (
-    <div className="min-h-screen bg-[#15151a] dark:bg-[#050507] pb-20 sm:pb-12">
+    <div className="min-h-screen app-fade-bg pb-20 sm:pb-12">
       <TopNavbar
         connStatus={connStatus}
         activeView="live"

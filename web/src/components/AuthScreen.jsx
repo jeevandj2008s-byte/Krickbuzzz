@@ -74,7 +74,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-hidden bg-[#050507]">
+    <div className="relative min-h-screen flex flex-col overflow-hidden app-fade-bg">
       {/* Data Pixel Arc WebGL Background — ONLY on the pre-login screen */}
       <div className="fixed inset-0 z-0" aria-hidden="true">
         <DataPixelArc
@@ -88,7 +88,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
           hover={46}
           style={{ minWidth: 0, minHeight: 0, width: '100%', height: '100%' }}
         />
-        <div className="pointer-events-none absolute inset-0 bg-[#050507]/25" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1d1e24]/55 via-[#0b0b0e]/40 to-[#030305]/70" />
       </div>
 
       {/* Glass Top Navbar */}

@@ -392,3 +392,14 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Global subtle grayish-black fade background across every page */
+.app-fade-bg,
+body {
+  background-color: #050507;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% -10%, rgba(110, 114, 124, 0.24) 0%, rgba(34, 35, 40, 0.14) 46%, transparent 78%),
+    linear-gradient(180deg, #1b1c20 0%, #0f0f13 34%, #070709 70%, #030305 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
