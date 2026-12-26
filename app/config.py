@@ -1,4 +1,7 @@
 from functools import lru_cache
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -46,6 +49,21 @@ class Settings(BaseSettings):
     max_question_length: int = 240
     ws_queue_maxsize: int = 64
     keep_games_count: int = 3
+
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_database_url(cls, value: str) -> str:
+        """Render/Heroku give postgres:// URLs; SQLAlchemy async needs postgresql+asyncpg://."""
+        url = value.strip()
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                url = "postgresql+asyncpg://" + url[len(prefix):]
+                break
+        if url.startswith("postgresql+asyncpg://"):
+            parts = urlsplit(url)
+            query = [(k, v) for k, v in parse_qsl(parts.query) if k != "sslmode"]
+            url = urlunsplit(parts._replace(query=urlencode(query)))
+        return url
 
 
 @lru_cache

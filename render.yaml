@@ -1,3 +1,10 @@
+databases:
+  - name: krikbuzz-db
+    plan: free
+    region: singapore
+    databaseName: krikbuzz
+    user: krikbuzz
+
 services:
   - type: web
     name: krikbuzz-live
@@ -7,10 +14,14 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: krikbuzz-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXP_HOURS
         value: "24"
       - key: FORCE_HTTPS
         value: "true"
+      - key: ADMIN_PASSWORD
+        generateValue: true

@@ -97,7 +97,7 @@ async def lifespan(_app: FastAPI):
             simulator.start("pak-nz", 3.5 if base >= 3.0 else base + 0.8)
             simulator.start("rcb-csk", 4.0 if base >= 3.0 else base + 1.0)
     except Exception as exc:
-        logger.warning("startup_seed_skipped err=%s", type(exc).__name__)
+        logger.exception("startup_seed_skipped err=%s", type(exc).__name__)
     yield
     await simulator.stop_all()
 
