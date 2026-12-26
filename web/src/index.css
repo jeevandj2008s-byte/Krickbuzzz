@@ -393,13 +393,44 @@
   display: none;
 }
 
-/* Global subtle darker grayish-black fade background across every page */
-.app-fade-bg,
+/* Global darker grayish-black fade with smooth cursor-tracking ambient layer */
+:root {
+  --mx: 50vw;
+  --my: 12vh;
+}
+
 body {
   background-color: #030304;
-  background-image:
-    radial-gradient(ellipse 80% 48% at 50% -12%, rgba(76, 79, 88, 0.16) 0%, rgba(20, 21, 25, 0.10) 48%, transparent 80%),
-    linear-gradient(180deg, #111215 0%, #09090b 32%, #040406 68%, #000000 100%);
+  background-image: linear-gradient(180deg, #0d0e11 0%, #070709 36%, #030305 72%, #000000 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 960px;
+  height: 960px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(116, 120, 134, 0.20) 0%,
+    rgba(50, 52, 60, 0.11) 34%,
+    transparent 68%
+  );
+  transform: translate3d(calc(var(--mx) - 480px), calc(var(--my) - 480px), 0);
+  will-change: transform;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.app-fade-bg {
+  background: transparent;
 }
