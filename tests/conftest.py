@@ -33,6 +33,9 @@ from app.config import get_settings
 get_settings.cache_clear()
 
 from app import db as db_mod
+# Use NullPool in tests so asyncpg/SQLite connections never cross pytest-asyncio event loops.
+db_mod.reconfigure_engine(TEST_DB_URL, use_null_pool=True)
+
 from app.main import seed_initial_data
 from app.services.ratelimit import ask_limiter, chat_limiter, login_limiter
 
@@ -50,3 +53,4 @@ async def reset_db():
 
     await seed_initial_data()
     yield
+    await db_mod.engine.dispose()
