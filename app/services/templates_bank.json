@@ -1,0 +1,52 @@
+{
+  "dot": [
+    "Sharp delivery from {bowler}, defended solidly by {batter} for no run.",
+    "Tight line by {bowler}, {batter} plays it back down the pitch.",
+    "Dot ball! {bowler} keeps {batter} quiet on that one.",
+    "Good length outside off, {batter} shoulders arms. No run."
+  ],
+  "1": [
+    "{batter} nudges it into the gap and jogs through for a single.",
+    "Worked away off the pads by {batter}, easy 1 run.",
+    "Smart rotation of strike from {batter} off {bowler}."
+  ],
+  "2": [
+    "Nicely placed into the deep by {batter}, they hustle back for two!",
+    "Good running between the wickets! {batter} picks up a brace off {bowler}."
+  ],
+  "3": [
+    "Timed into the outfield and chased down at the rope — three runs to {batter}!",
+    "Great placement from {batter}, they push hard and complete three."
+  ],
+  "4": [
+    "FOUR! Crisp drive from {batter} races across the turf to the boundary!",
+    "Shot! {batter} splits the infield off {bowler} for a sparkling boundary!",
+    "FOUR runs! Punched through cover by {batter}, no chance for the fielder."
+  ],
+  "6": [
+    "SIX! Massive strike from {batter}, launches {bowler} straight into the stands!",
+    "OUT OF HERE! {batter} gets underneath it and deposits {bowler} for SIX!",
+    "BOOM! Clean swing from {batter} — towering maximum over long-on!"
+  ],
+  "wide": [
+    "Wide ball from {bowler}, drifts down the leg side. Extra run added.",
+    "Too far outside off from {bowler}, umpire stretches both arms for a wide."
+  ],
+  "noball": [
+    "No ball! {bowler} oversteps the crease. Extra run and pressure builds.",
+    "Overstepped by {bowler} — umpire calls no ball!"
+  ],
+  "legbye": [
+    "Deflects off the pad of {batter}, they sneak a leg bye.",
+    "Flicked off the thigh pad, umpire signals leg bye."
+  ],
+  "wicket": [
+    "WICKET! {bowler} strikes! {player_out} has to walk back ({wicket_type})!",
+    "GONE! Huge breakthrough for the bowling side — {player_out} dismissed ({wicket_type})!",
+    "OUT! Breakthrough! {player_out} departs ({wicket_type}) and the stadium erupts!"
+  ],
+  "run_out": [
+    "RUN OUT! Brilliant direct work in the field sends {player_out} back to the pavilion!",
+    "WICKET! Mix-up in the middle and {player_out} is caught short — run out!"
+  ]
+}
