@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { apiFetch } from '../api'
-import DataPixelArc from './DataPixelArc'
 import PasswordReveal from './PasswordReveal'
 import TeamBadge from './TeamBadge'
 
@@ -74,23 +73,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-hidden app-fade-bg">
-      {/* Data Pixel Arc WebGL Background — ONLY on the pre-login screen */}
-      <div className="fixed inset-0 z-0" aria-hidden="true">
-        <DataPixelArc
-          background="#050507"
-          baseColor="#003a7a"
-          accentColor="#007aff"
-          highlight="#ffffff"
-          density={89}
-          dotSize={69}
-          speed={100}
-          hover={46}
-          style={{ minWidth: 0, minHeight: 0, width: '100%', height: '100%' }}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#121317]/65 via-[#070709]/55 to-black/82" />
-      </div>
-
+    <div className="relative z-10 min-h-screen flex flex-col overflow-hidden bg-transparent">
       {/* Glass Top Navbar */}
       <header className="glass-header relative z-10 h-14 px-4 sm:px-8 flex items-center justify-between">
         <button

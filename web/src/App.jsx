@@ -21,6 +21,7 @@ import TeamBadge from './components/TeamBadge'
 import NewsSection from './components/NewsSection'
 import SlidingFilterBar from './components/SlidingFilterBar'
 import ProfileDrawer, { loadProfilePrefs } from './components/ProfileDrawer'
+import DataPixelArc from './components/DataPixelArc'
 import {
   NEWS_STORIES,
   SERIES_FILTERS,
@@ -552,10 +553,28 @@ export default function App() {
     }
   }
 
+  const globalBg = (
+    <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <DataPixelArc
+        background="#060608"
+        baseColor="#2b2d34"
+        accentColor="#7e8494"
+        highlight="#e6e8ef"
+        density={89}
+        dotSize={68}
+        speed={92}
+        hover={48}
+        style={{ minWidth: 0, minHeight: 0, width: '100%', height: '100%' }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#14151a]/45 via-[#08080b]/40 to-black/75" />
+    </div>
+  )
+
   if (authChecking) {
     return (
-      <div className="min-h-screen app-fade-bg flex items-center justify-center text-sm text-[#aaaaaa]">
-        Loading Krikbuzz Live...
+      <div className="relative min-h-screen app-fade-bg flex items-center justify-center text-sm text-[#aaaaaa]">
+        {globalBg}
+        <span className="relative z-10">Loading Krikbuzz Live...</span>
       </div>
     )
   }
@@ -563,22 +582,27 @@ export default function App() {
   // Optional Login Screen (only shown when user clicks "Sign in" or on OAuth error)
   if (showLogin) {
     return (
-      <AuthScreen
-        onAuthenticated={handleAuthenticated}
-        onBackToScores={() => {
-          setShowLogin(false)
-          setOauthError('')
-        }}
-        oauthError={oauthError}
-        livePreview={scoreboard}
-      />
+      <>
+        {globalBg}
+        <AuthScreen
+          onAuthenticated={handleAuthenticated}
+          onBackToScores={() => {
+            setShowLogin(false)
+            setOauthError('')
+          }}
+          oauthError={oauthError}
+          livePreview={scoreboard}
+        />
+      </>
     )
   }
 
   // Dedicated News tab view
   if (viewMode === 'news') {
     return (
-      <div className="min-h-screen app-fade-bg pb-20 sm:pb-16">
+      <div className="relative min-h-screen app-fade-bg pb-20 sm:pb-16">
+        {globalBg}
+        <div className="relative z-10">
         <TopNavbar
           connStatus={connStatus}
           activeView="news"
@@ -648,6 +672,7 @@ export default function App() {
           onOpenLogin={() => setShowLogin(true)}
           onLogout={handleLogout}
         />
+        </div>
       </div>
     )
   }
@@ -674,7 +699,9 @@ export default function App() {
     })
 
     return (
-      <div className="min-h-screen app-fade-bg pb-20 sm:pb-16">
+      <div className="relative min-h-screen app-fade-bg pb-20 sm:pb-16">
+        {globalBg}
+        <div className="relative z-10">
         <TopNavbar
           connStatus={connStatus}
           activeView="home"
@@ -1016,6 +1043,7 @@ export default function App() {
           onOpenLogin={() => setShowLogin(true)}
           onLogout={handleLogout}
         />
+        </div>
       </div>
     )
   }
@@ -1025,7 +1053,9 @@ export default function App() {
 
   // Match centre screen (Figma Frames 1–8 exact order: Navbar -> Title -> Dark Score Banner -> Tabs -> 2-col Content)
   return (
-    <div className="min-h-screen app-fade-bg pb-20 sm:pb-12">
+    <div className="relative min-h-screen app-fade-bg pb-20 sm:pb-12">
+      {globalBg}
+      <div className="relative z-10">
       <TopNavbar
         connStatus={connStatus}
         activeView="live"
@@ -1206,6 +1236,7 @@ export default function App() {
         onOpenLogin={() => setShowLogin(true)}
         onLogout={handleLogout}
       />
+      </div>
     </div>
   )
 }
