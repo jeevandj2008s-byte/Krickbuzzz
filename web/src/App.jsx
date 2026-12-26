@@ -41,7 +41,7 @@ const TABS = [
 export default function App() {
   const [user, setUser] = useState(null)
   const [authChecking, setAuthChecking] = useState(true)
-  const [showLogin, setShowLogin] = useState(false)
+  const [showLogin, setShowLogin] = useState(true)
   const [oauthError, setOauthError] = useState('')
 
   const [matches, setMatches] = useState([])
@@ -149,6 +149,7 @@ export default function App() {
             })
             setStoredToken(res.token)
             setUser(res.user)
+            setShowLogin(false)
             setAuthChecking(false)
             return
           } catch (err) {
@@ -160,15 +161,18 @@ export default function App() {
 
       const token = getStoredToken()
       if (!token) {
+        setShowLogin(true)
         setAuthChecking(false)
         return
       }
       try {
         const res = await apiFetch('/api/auth/me')
         setUser(res.user)
+        setShowLogin(false)
       } catch {
         setStoredToken('')
         setUser(null)
+        setShowLogin(true)
       } finally {
         setAuthChecking(false)
       }
@@ -516,7 +520,7 @@ export default function App() {
   function handleLogout() {
     setStoredToken('')
     setUser(null)
-    setShowLogin(false)
+    setShowLogin(true)
   }
 
   function handleDropConnection() {
