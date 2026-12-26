@@ -29,7 +29,7 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4da3ff]">
+          <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#689df6]">
             {matchId ? 'MATCH COVERAGE & NEWS' : 'CRICKET NEWS & STORIES'}
           </div>
           <h2 className="text-[20px] sm:text-[22px] font-bold tracking-tight text-white mt-0.5">
@@ -58,7 +58,7 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
               key={story.id}
               type="button"
               onClick={() => setActiveStory(story)}
-              className="group text-left rounded-2xl border border-[#23232a] bg-[#0f0f13] overflow-hidden hover:border-[#007aff]/60 transition cursor-pointer flex flex-col"
+              className="group text-left rounded-2xl border border-[#23232a] bg-[#0f0f13] overflow-hidden hover:border-[#1250c4]/60 transition cursor-pointer flex flex-col"
             >
               <div className="aspect-[16/9] w-full overflow-hidden bg-[#15151a]">
                 <img
@@ -69,10 +69,10 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
                 />
               </div>
               <div className="p-4 flex-1 flex flex-col gap-1.5">
-                <div className="font-mono-label text-[9px] font-semibold uppercase tracking-wider text-[#4da3ff]">
+                <div className="font-mono-label text-[9px] font-semibold uppercase tracking-wider text-[#689df6]">
                   {story.tag}
                 </div>
-                <h3 className="text-sm font-bold text-white leading-snug group-hover:text-[#4da3ff] transition-colors">
+                <h3 className="text-sm font-bold text-white leading-snug group-hover:text-[#689df6] transition-colors">
                   {story.title}
                 </h3>
                 <span className="mt-auto pt-2 text-[11px] text-[#aaaaaa]">
@@ -89,7 +89,7 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
             <button
               type="button"
               onClick={() => setActiveStory(lead)}
-              className="group lg:col-span-7 text-left rounded-2xl border border-[#23232a] bg-[#0f0f13] overflow-hidden hover:border-[#007aff]/60 transition cursor-pointer flex flex-col"
+              className="group lg:col-span-7 text-left rounded-2xl border border-[#23232a] bg-[#0f0f13] overflow-hidden hover:border-[#1250c4]/60 transition cursor-pointer flex flex-col"
             >
               <div className="aspect-[16/9] w-full overflow-hidden bg-[#15151a] relative">
                 <img
@@ -97,12 +97,12 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
                   alt={lead.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 font-mono-label text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/90 text-[#4da3ff] border border-[#2f2f38]">
+                <span className="absolute top-3 left-3 font-mono-label text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/90 text-[#689df6] border border-[#2f2f38]">
                   {lead.tag}
                 </span>
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug group-hover:text-[#4da3ff] transition-colors">
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug group-hover:text-[#689df6] transition-colors">
                   {lead.title}
                 </h3>
                 <p className="text-sm text-[#aaaaaa] mt-2 leading-relaxed line-clamp-3">
@@ -110,7 +110,7 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
                 </p>
                 <div className="mt-auto pt-4 flex items-center justify-between text-xs text-[#aaaaaa]">
                   <span>{lead.timeAgo} · {lead.readTime}</span>
-                  <span className="font-semibold text-[#4da3ff]">Read story &rarr;</span>
+                  <span className="font-semibold text-[#689df6]">Read story &rarr;</span>
                 </div>
               </div>
             </button>
@@ -123,7 +123,7 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
                 key={story.id}
                 type="button"
                 onClick={() => setActiveStory(story)}
-                className="group text-left rounded-2xl border border-[#23232a] bg-[#0f0f13] p-3 flex gap-3.5 hover:border-[#007aff]/60 transition cursor-pointer items-center"
+                className="group text-left rounded-2xl border border-[#23232a] bg-[#0f0f13] p-3 flex gap-3.5 hover:border-[#1250c4]/60 transition cursor-pointer items-center"
               >
                 <div className="w-28 sm:w-32 aspect-[16/10] shrink-0 rounded-xl overflow-hidden bg-[#15151a]">
                   <img
@@ -134,10 +134,10 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
                   />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="font-mono-label text-[9px] font-semibold uppercase tracking-wider text-[#4da3ff] truncate">
+                  <div className="font-mono-label text-[9px] font-semibold uppercase tracking-wider text-[#689df6] truncate">
                     {story.tag}
                   </div>
-                  <h3 className="text-[13px] sm:text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-[#4da3ff] transition-colors">
+                  <h3 className="text-[13px] sm:text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-[#689df6] transition-colors">
                     {story.title}
                   </h3>
                   <div className="text-[11px] text-[#aaaaaa]">
@@ -179,7 +179,7 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
               </button>
             </div>
             <div className="p-6 space-y-3">
-              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#4da3ff]">
+              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#689df6]">
                 {activeStory.tag} · {activeStory.timeAgo} · {activeStory.readTime}
               </div>
               <h3 className="text-xl sm:text-2xl font-bold leading-snug">
@@ -197,7 +197,7 @@ export default function NewsSection({ matchId = null, searchQuery = '', compact 
                 <button
                   type="button"
                   onClick={() => setActiveStory(null)}
-                  className="px-4 py-2 rounded-lg bg-[#007aff] text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#1250c4] text-white text-xs font-bold cursor-pointer"
                 >
                   Close story
                 </button>

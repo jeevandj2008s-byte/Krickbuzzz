@@ -59,7 +59,7 @@ export default function ProfileMenu({
     }
     if (initials) {
       return (
-        <span className={`${sizeCls} rounded-full bg-[#007aff] text-white text-[11px] font-bold flex items-center justify-center shrink-0`}>
+        <span className={`${sizeCls} rounded-full bg-[#1250c4] text-white text-[11px] font-bold flex items-center justify-center shrink-0`}>
           {initials}
         </span>
       )
@@ -103,13 +103,13 @@ export default function ProfileMenu({
                 <div className="text-xs text-[#aaaaaa] truncate">{resolvedEmail}</div>
               )}
               {favoriteTeam && (
-                <div className="inline-flex items-center gap-1.5 mt-1 text-[10px] font-semibold text-[#4da3ff]">
+                <div className="inline-flex items-center gap-1.5 mt-1 text-[10px] font-semibold text-[#689df6]">
                   <TeamBadge team={favoriteTeam} size={13} />
                   <span>{favoriteTeam}</span>
                 </div>
               )}
               {user?.role === 'admin' && (
-                <span className="inline-block ml-1.5 mt-1 font-mono-label text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#007aff]/15 text-[#4da3ff]">
+                <span className="inline-block ml-1.5 mt-1 font-mono-label text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#1250c4]/15 text-[#689df6]">
                   ADMIN
                 </span>
               )}

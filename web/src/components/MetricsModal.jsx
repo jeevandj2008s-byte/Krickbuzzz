@@ -58,7 +58,7 @@ export default function MetricsModal({ open, onClose }) {
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div className="rounded-xl bg-[#15151a] dark:bg-[#15151a] border border-[#23232a] dark:border-[#23232a] p-3">
               <div className="font-mono-label text-[10px] uppercase text-[#aaaaaa] dark:text-[#aaaaaa]">Connected Sockets</div>
-              <div className="text-2xl font-extrabold text-[#4da3ff] dark:text-[#4da3ff] tabular-nums mt-0.5">{metrics.connected_sockets}</div>
+              <div className="text-2xl font-extrabold text-[#689df6] dark:text-[#689df6] tabular-nums mt-0.5">{metrics.connected_sockets}</div>
             </div>
             <div className="rounded-xl bg-[#15151a] dark:bg-[#15151a] border border-[#23232a] dark:border-[#23232a] p-3">
               <div className="font-mono-label text-[10px] uppercase text-[#aaaaaa] dark:text-[#aaaaaa]">p95 Broadcast</div>

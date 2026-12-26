@@ -40,7 +40,7 @@ export default function NotificationsMenu({ items, unreadCount, onMarkRead, onOp
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 size-1.5 rounded-full bg-[#007aff] ring-2 ring-[#050507]" />
+          <span className="absolute top-1 right-1 size-1.5 rounded-full bg-[#1250c4] ring-2 ring-[#050507]" />
         )}
       </button>
 
@@ -57,7 +57,7 @@ export default function NotificationsMenu({ items, unreadCount, onMarkRead, onOp
                 setOpen(false)
                 onOpenSettings?.()
               }}
-              className="text-[11px] font-semibold text-[#4da3ff] hover:underline cursor-pointer"
+              className="text-[11px] font-semibold text-[#689df6] hover:underline cursor-pointer"
             >
               Alert settings
             </button>
@@ -77,7 +77,7 @@ export default function NotificationsMenu({ items, unreadCount, onMarkRead, onOp
                         ? 'bg-[#e86a82]'
                         : n.kind === 'upcoming'
                           ? 'bg-[#f4c542]'
-                          : 'bg-[#007aff]'
+                          : 'bg-[#1250c4]'
                     }`}
                   />
                   <div className="min-w-0">

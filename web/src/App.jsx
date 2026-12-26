@@ -21,7 +21,7 @@ import TeamBadge from './components/TeamBadge'
 import NewsSection from './components/NewsSection'
 import SlidingFilterBar from './components/SlidingFilterBar'
 import ProfileDrawer, { loadProfilePrefs } from './components/ProfileDrawer'
-import DataPixelArc from './components/DataPixelArc'
+import AmbientBackdrop from './components/AmbientBackdrop'
 import {
   NEWS_STORIES,
   SERIES_FILTERS,
@@ -553,22 +553,7 @@ export default function App() {
     }
   }
 
-  const globalBg = (
-    <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
-      <DataPixelArc
-        background="#060608"
-        baseColor="#2b2d34"
-        accentColor="#7e8494"
-        highlight="#e6e8ef"
-        density={89}
-        dotSize={68}
-        speed={92}
-        hover={48}
-        style={{ minWidth: 0, minHeight: 0, width: '100%', height: '100%' }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#14151a]/45 via-[#08080b]/40 to-black/75" />
-    </div>
-  )
+  const globalBg = <AmbientBackdrop />
 
   if (authChecking) {
     return (
@@ -629,7 +614,7 @@ export default function App() {
         <main className="view-enter max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4da3ff]">
+              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#689df6]">
                 CRICKET DESK &nbsp;/&nbsp; COVERAGE
               </div>
               <h1 className="text-3xl font-extrabold tracking-tight text-white mt-0.5">
@@ -737,8 +722,8 @@ export default function App() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#000000]/95 via-[#050507]/80 to-[#050507]/35" />
             <div className="relative z-10 p-6 sm:p-8 flex flex-wrap items-end justify-between gap-4 w-full">
               <div className="max-w-xl">
-                <div className="inline-flex items-center gap-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4da3ff] mb-2">
-                  <span className="size-1.5 rounded-full bg-[#007aff]" />
+                <div className="inline-flex items-center gap-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#689df6] mb-2">
+                  <span className="size-1.5 rounded-full bg-[#1250c4]" />
                   MATCH CENTRE &nbsp;·&nbsp; LIVE SIMULATED FEED
                 </div>
                 <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
@@ -806,7 +791,7 @@ export default function App() {
                 type="button"
                 data-no-ripple="true"
                 onClick={loadMatches}
-                className="text-xs font-semibold text-[#4da3ff] hover:text-white whitespace-nowrap cursor-pointer shrink-0 transition-colors"
+                className="text-xs font-semibold text-[#689df6] hover:text-white whitespace-nowrap cursor-pointer shrink-0 transition-colors"
               >
                 Refresh
               </button>
@@ -870,11 +855,11 @@ export default function App() {
                         setViewMode('scores')
                         setSelectedMatchId(m.id)
                       }}
-                      className="text-left rounded-2xl border border-[#23232a] bg-[#0b0b0e] text-white p-5 hover:border-[#007aff] transition cursor-pointer flex flex-col gap-4"
+                      className="text-left rounded-2xl border border-[#23232a] bg-[#0b0b0e] text-white p-5 hover:border-[#1250c4] transition cursor-pointer flex flex-col gap-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#15151a] text-[#4da3ff] border border-[#2f2f38]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#007aff]" />
+                        <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#15151a] text-[#689df6] border border-[#2f2f38]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#1250c4]" />
                           {sb?.status === 'completed' ? 'FINAL' : 'LIVE'}
                         </span>
                         <span className="font-mono-label text-[10px] uppercase text-[#aaaaaa] truncate">
@@ -888,7 +873,7 @@ export default function App() {
                           <TeamBadge team={m.team_a} size={46} />
                           <div className="text-sm font-bold text-white truncate w-full">{m.team_a}</div>
                           {sb && (
-                            <div className={`text-xs tabular-nums ${battingIsA ? 'font-extrabold text-[#4da3ff]' : 'text-[#aaaaaa]'}`}>
+                            <div className={`text-xs tabular-nums ${battingIsA ? 'font-extrabold text-[#689df6]' : 'text-[#aaaaaa]'}`}>
                               {battingIsA
                                 ? `${sb.runs}/${sb.wickets} (${sb.overs} ov)`
                                 : sb.current_innings === 2
@@ -909,7 +894,7 @@ export default function App() {
                           <TeamBadge team={m.team_b} size={46} />
                           <div className="text-sm font-bold text-white truncate w-full">{m.team_b}</div>
                           {sb && (
-                            <div className={`text-xs tabular-nums ${!battingIsA ? 'font-extrabold text-[#4da3ff]' : 'text-[#aaaaaa]'}`}>
+                            <div className={`text-xs tabular-nums ${!battingIsA ? 'font-extrabold text-[#689df6]' : 'text-[#aaaaaa]'}`}>
                               {!battingIsA
                                 ? `${sb.runs}/${sb.wickets} (${sb.overs} ov)`
                                 : sb.current_innings === 2
@@ -922,7 +907,7 @@ export default function App() {
 
                       <div className="pt-3 border-t border-[#23232a] flex items-center justify-between gap-2 text-[11px]">
                         <span className="text-[#aaaaaa] truncate">{meta.venue}</span>
-                        <span className="font-bold text-[#4da3ff] shrink-0">Open &rarr;</span>
+                        <span className="font-bold text-[#689df6] shrink-0">Open &rarr;</span>
                       </div>
                     </button>
                   )
@@ -961,7 +946,7 @@ export default function App() {
                           className={`font-mono-label text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                             delayed
                               ? 'bg-[#faf2dd] text-[#745d29]'
-                              : 'bg-[#15151a] text-[#4da3ff]'
+                              : 'bg-[#15151a] text-[#689df6]'
                           }`}
                         >
                           {f.status}
@@ -975,8 +960,8 @@ export default function App() {
                           title={watching ? 'Alert enabled' : 'Notify me'}
                           className={`ml-auto grid size-8 shrink-0 place-items-center rounded-full border transition cursor-pointer ${
                             watching
-                              ? 'bg-[#007aff] text-white border-[#007aff]'
-                              : 'bg-[#15151a] text-[#aaaaaa] border-[#23232a] hover:border-[#007aff]/60'
+                              ? 'bg-[#1250c4] text-white border-[#1250c4]'
+                              : 'bg-[#15151a] text-[#aaaaaa] border-[#23232a] hover:border-[#1250c4]/60'
                           }`}
                         >
                           <svg width="14" height="14" viewBox="0 0 24 24" fill={watching ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -993,7 +978,7 @@ export default function App() {
                         </div>
                         <div className="text-center shrink-0 px-2">
                           <div className="text-sm font-extrabold text-white tabular-nums">{f.timeLabel}</div>
-                          <div className="font-mono-label text-[9px] uppercase text-[#4da3ff]">{f.dateLabel}</div>
+                          <div className="font-mono-label text-[9px] uppercase text-[#689df6]">{f.dateLabel}</div>
                         </div>
                         <div className="flex items-center justify-end gap-2 min-w-0 flex-1">
                           <span className="text-sm font-bold text-white truncate">{f.team_b}</span>
@@ -1002,7 +987,7 @@ export default function App() {
                       </div>
 
                       <div className="pt-2 border-t border-[#23232a] flex flex-wrap items-center justify-between gap-1 text-[11px]">
-                        <span className={delayed ? 'text-[#f3d184] font-medium' : 'text-[#4da3ff]'}>
+                        <span className={delayed ? 'text-[#f3d184] font-medium' : 'text-[#689df6]'}>
                           {f.countdown}
                         </span>
                         <span className="text-[#aaaaaa] truncate">{f.venue}</span>
@@ -1104,7 +1089,7 @@ export default function App() {
         {/* Figma Eyebrow + Page Title ABOVE the dark scoreboard banner */}
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4da3ff] dark:text-[#4da3ff]">
+            <div className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#689df6] dark:text-[#689df6]">
               MATCH CENTRE &nbsp;/&nbsp; {activeTab === 'feed' ? 'CRICKET' : `GAME ${String(scoreboard?.game_no || 1).padStart(2, '0')}`}
             </div>
             <h1 className="text-[28px] sm:text-[36px] font-extrabold tracking-tight leading-[1.1] text-[#ffffff] dark:text-white mt-1">
@@ -1115,8 +1100,8 @@ export default function App() {
             </p>
           </div>
           {scoreboard && activeTab === 'feed' && (
-            <span className="hidden sm:inline-flex items-center gap-1.5 font-mono-label text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0d223d] dark:bg-[#15151a] text-[#4da3ff] dark:text-[#4da3ff]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#007aff] dark:bg-[#007aff]" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 font-mono-label text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0b214d] dark:bg-[#15151a] text-[#689df6] dark:text-[#689df6]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1250c4] dark:bg-[#1250c4]" />
               {scoreboard.status === 'completed' ? 'MATCH COMPLETE' : 'MATCH IN PROGRESS'}
             </span>
           )}
@@ -1131,30 +1116,13 @@ export default function App() {
           compact={activeTab !== 'feed'}
         />
 
-        {/* Horizontal Sub-Navigation Tabs (#26 scroll-snap, #20 Fitts min-h-[44px] on mobile) */}
-        <nav
-          role="tablist"
-          aria-label="Match centre sections"
-          className="flex gap-2 overflow-x-auto pb-0.5 snap-x snap-proximity"
-        >
-          {TABS.map((t, idx) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === t.id}
-              onClick={() => setActiveTab(t.id)}
-              onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              className={`snap-start min-h-[44px] sm:min-h-[40px] px-4 py-2 text-[13px] font-semibold rounded-lg whitespace-nowrap border transition cursor-pointer ${
-                activeTab === t.id
-                  ? 'bg-[#0d223d] dark:bg-[#15151a] border-transparent text-[#4da3ff] dark:text-[#4da3ff]'
-                  : 'bg-white dark:bg-[#0f0f13] border-[#23232a] dark:border-[#23232a] text-[#aaaaaa] dark:text-[#aaaaaa] hover:text-[#ffffff] dark:hover:text-white'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
+        {/* Horizontal Sub-Navigation Tabs with smooth dragging royal-blue glass capsule */}
+        <SlidingFilterBar
+          items={TABS}
+          value={activeTab}
+          onChange={setActiveTab}
+          ariaLabel="Match centre sections"
+        />
 
         <section key={activeTab} role="tabpanel" className="animate-rise-in">
           {activeTab === 'feed' && (

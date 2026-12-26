@@ -3,6 +3,7 @@ import ProfileMenu from './ProfileMenu'
 import OdometerScore from './OdometerScore'
 import TeamBadge from './TeamBadge'
 import NotificationsMenu from './NotificationsMenu'
+import SlidingFilterBar from './SlidingFilterBar'
 
 function GuestProfileButton({ onOpenLogin, onOpenProfile }) {
   const [open, setOpen] = useState(false)
@@ -47,7 +48,7 @@ function GuestProfileButton({ onOpenLogin, onOpenProfile }) {
           className="glass-surface animate-goo-pop absolute right-0 mt-2.5 w-60 rounded-2xl p-3 z-50"
         >
           <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#23232a]">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#15151a] text-[#4da3ff]">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#15151a] text-[#689df6]">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8.5" r="3.5" />
                 <path d="M5 19.5c0-3.5 3.1-6.5 7-6.5s7 3 7 6.5" />
@@ -67,7 +68,7 @@ function GuestProfileButton({ onOpenLogin, onOpenProfile }) {
                 setOpen(false)
                 onOpenLogin?.()
               }}
-              className="w-full text-left px-3 py-2 rounded-lg text-sm font-bold bg-[#007aff] hover:bg-[#0062cc] text-white transition cursor-pointer"
+              className="w-full text-left px-3 py-2 rounded-lg text-sm font-bold bg-[#1250c4] hover:bg-[#0d3f9e] text-white transition cursor-pointer"
             >
               Sign in / Guest account
             </button>
@@ -108,7 +109,7 @@ export function TopNavbar({
 }) {
   const connPill =
     connStatus === 'connected'
-      ? { label: 'MATCH LIVE', dot: 'bg-[#007aff]', cls: 'bg-[#007aff]/15 text-[#4da3ff]' }
+      ? { label: 'MATCH LIVE', dot: 'bg-[#1250c4]', cls: 'bg-[#1250c4]/15 text-[#689df6]' }
       : connStatus === 'offline'
         ? { label: 'OFFLINE', dot: 'bg-[#883b49]', cls: 'bg-[#f8e7ea] text-[#883b49]' }
         : { label: 'SYNCING', dot: 'bg-[#745d29]', cls: 'bg-[#faf2dd] text-[#745d29]' }
@@ -132,7 +133,7 @@ export function TopNavbar({
           <span className="text-[17px] font-extrabold tracking-tight text-white">
             Krikbuzz
           </span>
-          <span className="font-mono-label text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#007aff] text-white">
+          <span className="font-mono-label text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1250c4] text-white">
             LIVE
           </span>
         </button>
@@ -143,62 +144,52 @@ export function TopNavbar({
           {connPill.label}
         </span>
 
-        {/* Compact Glass Pill Navigation */}
+        {/* Compact Glass Pill Navigation with dragging royal-blue thumb */}
         <nav className="hidden sm:flex items-center gap-1.5" aria-label="Main navigation">
-          <div className="glass-bar rounded-full p-1 flex items-center gap-0.5">
-            <button
-              type="button"
-              data-no-ripple="true"
-              onClick={onHome}
-              className={`inline-flex items-center gap-1.5 text-[11.5px] font-semibold px-2.5 py-1 rounded-full cursor-pointer ${
-                activeView === 'home'
-                  ? 'glass-bar-active text-white'
-                  : 'text-[#aaaaaa] hover:text-white'
-              }`}
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m3 10 9-7 9 7" />
-                <path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10" />
-              </svg>
-              Home
-            </button>
-
-            <button
-              type="button"
-              data-no-ripple="true"
-              onClick={onLive}
-              className={`inline-flex items-center gap-1.5 text-[11.5px] font-semibold px-2.5 py-1 rounded-full cursor-pointer ${
-                activeView === 'live'
-                  ? 'glass-bar-active text-white'
-                  : 'text-[#aaaaaa] hover:text-white'
-              }`}
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
-                <path d="M16.24 7.76a6 6 0 0 1 0 8.49" />
-                <path d="M7.76 16.24a6 6 0 0 1 0-8.49" />
-              </svg>
-              Live
-            </button>
-
-            <button
-              type="button"
-              data-no-ripple="true"
-              onClick={onOpenNews}
-              className={`inline-flex items-center gap-1.5 text-[11.5px] font-semibold px-2.5 py-1 rounded-full cursor-pointer ${
-                activeView === 'news'
-                  ? 'glass-bar-active text-white'
-                  : 'text-[#aaaaaa] hover:text-white'
-              }`}
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
-                <path d="M10 6h8" />
-                <path d="M10 10h8" />
-              </svg>
-              News
-            </button>
-          </div>
+          <SlidingFilterBar
+            compact
+            ariaLabel="Primary pages"
+            value={activeView}
+            onChange={(id) => {
+              if (id === 'home') onHome?.()
+              else if (id === 'live') onLive?.()
+              else if (id === 'news') onOpenNews?.()
+            }}
+            items={[
+              {
+                id: 'home',
+                label: 'Home',
+                icon: (
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7" />
+                    <path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10" />
+                  </svg>
+                ),
+              },
+              {
+                id: 'live',
+                label: 'Live',
+                icon: (
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+                    <path d="M16.24 7.76a6 6 0 0 1 0 8.49" />
+                    <path d="M7.76 16.24a6 6 0 0 1 0-8.49" />
+                  </svg>
+                ),
+              },
+              {
+                id: 'news',
+                label: 'News',
+                icon: (
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                    <path d="M10 6h8" />
+                    <path d="M10 10h8" />
+                  </svg>
+                ),
+              },
+            ]}
+          />
 
           <div className="ml-1 flex items-center gap-1.5">
             <NotificationsMenu
@@ -265,7 +256,7 @@ export function MobileBottomNav({ activeView, onHome, onLive, onOpenNews, onOpen
         type="button"
         onClick={onHome}
         className={`flex-1 py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-semibold cursor-pointer ${
-          activeView === 'home' ? 'text-[#4da3ff]' : 'text-[#aaaaaa]'
+          activeView === 'home' ? 'text-[#689df6]' : 'text-[#aaaaaa]'
         }`}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -279,7 +270,7 @@ export function MobileBottomNav({ activeView, onHome, onLive, onOpenNews, onOpen
         type="button"
         onClick={onLive}
         className={`flex-1 py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-semibold cursor-pointer ${
-          activeView === 'live' ? 'text-[#4da3ff]' : 'text-[#aaaaaa]'
+          activeView === 'live' ? 'text-[#689df6]' : 'text-[#aaaaaa]'
         }`}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -294,7 +285,7 @@ export function MobileBottomNav({ activeView, onHome, onLive, onOpenNews, onOpen
         type="button"
         onClick={onOpenNews}
         className={`flex-1 py-1.5 rounded-lg flex flex-col items-center gap-0.5 text-[10px] font-semibold cursor-pointer ${
-          activeView === 'news' ? 'text-[#4da3ff]' : 'text-[#aaaaaa]'
+          activeView === 'news' ? 'text-[#689df6]' : 'text-[#aaaaaa]'
         }`}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -360,7 +351,7 @@ export default function ScoreboardHeader({
             <div className="text-[15px] sm:text-base font-bold tracking-tight">
               {sb.team_a} vs {sb.team_b}
             </div>
-            <div className="font-mono-label text-[10px] sm:text-[11px] text-[#4da3ff] uppercase tracking-wider mt-0.5">
+            <div className="font-mono-label text-[10px] sm:text-[11px] text-[#689df6] uppercase tracking-wider mt-0.5">
               GAME {String(sb.game_no).padStart(2, '0')} /{' '}
               {sb.result
                 ? sb.result
@@ -387,7 +378,7 @@ export default function ScoreboardHeader({
         {/* Left: Team Scores (Figma Frame 1 & 2) */}
         <div className="lg:col-span-8">
           <div className="flex items-center justify-between mb-4">
-            <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#007aff] text-white">
+            <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#1250c4] text-white">
               <span className="w-1.5 h-1.5 rounded-full bg-white" />
               {sb.status === 'completed' ? 'FINAL' : 'LIVE'}
             </span>
@@ -436,7 +427,7 @@ export default function ScoreboardHeader({
 
         {/* Right: Chase Equation Inset Card */}
         <div className="lg:col-span-4 rounded-xl bg-[#15151a] border border-[#2f2f38] p-4 sm:p-5">
-          <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4da3ff] mb-1.5">
+          <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#689df6] mb-1.5">
             {sb.status === 'completed' ? 'MATCH RESULT' : sb.target != null ? 'CHASE EQUATION' : 'RUN PROJECTION'}
           </div>
           <div className="text-lg sm:text-[21px] font-bold leading-snug tracking-tight mb-4">
@@ -477,13 +468,13 @@ export default function ScoreboardHeader({
       {/* Admin Simulator Bar */}
       {isAdmin && (
         <div className="mt-5 pt-4 border-t border-[#2f2f38] flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#4da3ff] font-semibold">
+          <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#689df6] font-semibold">
             ADMIN
           </span>
           <button
             type="button"
             onClick={() => onSimAction(simStatus?.running ? 'stop' : 'start')}
-            className="px-3 py-1.5 rounded-lg bg-[#007aff] text-white font-bold hover:bg-[#007aff] cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#1250c4] text-white font-bold hover:bg-[#1250c4] cursor-pointer"
           >
             {simStatus?.running ? 'Pause Sim' : 'Start Sim'}
           </button>
@@ -510,7 +501,7 @@ export default function ScoreboardHeader({
               step="0.5"
               value={simStatus?.interval_seconds || 3}
               onChange={(e) => onSimAction('speed', Number(e.target.value))}
-              className="w-20 accent-[#007aff]"
+              className="w-20 accent-[#1250c4]"
             />
             <span className="tabular-nums w-7 text-white">{simStatus?.interval_seconds || 3}s</span>
           </label>

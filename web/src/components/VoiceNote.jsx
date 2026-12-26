@@ -156,8 +156,8 @@ export default function VoiceNote({
         onClick={() => onRecordStart?.()}
         className={`relative grid size-11 shrink-0 place-items-center rounded-full border outline-none transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-50 ${
           sent
-            ? 'border-[#007aff] bg-[#007aff]/15 text-[#4da3ff] dark:border-[#007aff] dark:bg-[#15151a] dark:text-[#4da3ff]'
-            : 'border-[#23232a] dark:border-[#2f2f38] bg-[#15151a] dark:bg-[#15151a] text-[#aaaaaa] dark:text-[#aaaaaa] hover:border-[#007aff] hover:bg-[#0d223d] hover:text-[#4da3ff] dark:hover:bg-[#15151a] dark:hover:text-[#4da3ff]'
+            ? 'border-[#1250c4] bg-[#1250c4]/15 text-[#689df6] dark:border-[#1250c4] dark:bg-[#15151a] dark:text-[#689df6]'
+            : 'border-[#23232a] dark:border-[#2f2f38] bg-[#15151a] dark:bg-[#15151a] text-[#aaaaaa] dark:text-[#aaaaaa] hover:border-[#1250c4] hover:bg-[#0b214d] hover:text-[#689df6] dark:hover:bg-[#15151a] dark:hover:text-[#689df6]'
         }`}
       >
         {sent ? <CheckIcon /> : <MicIcon />}
@@ -222,7 +222,7 @@ export default function VoiceNote({
                 <span
                   key={s.id}
                   style={{ height: `${hPct}%` }}
-                  className="voice-note-sample w-[3px] shrink-0 rounded-full bg-[#007aff] dark:bg-[#007aff]"
+                  className="voice-note-sample w-[3px] shrink-0 rounded-full bg-[#1250c4] dark:bg-[#1250c4]"
                 />
               )
             })}
@@ -237,7 +237,7 @@ export default function VoiceNote({
           title="Send voice question"
           tabIndex={recording ? 0 : -1}
           onClick={handleSend}
-          className="grid size-8 shrink-0 place-items-center rounded-full bg-[#007aff] text-white hover:bg-[#0062cc] dark:bg-[#007aff] dark:text-white transition-colors cursor-pointer"
+          className="grid size-8 shrink-0 place-items-center rounded-full bg-[#1250c4] text-white hover:bg-[#0d3f9e] dark:bg-[#1250c4] dark:text-white transition-colors cursor-pointer"
         >
           <ArrowUpIcon />
         </button>

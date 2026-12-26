@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 /**
- * Smooth GPU-composited sliding glass filter bar.
- * Moves a single #007AFF active capsule via translate3d() + width instead of
- * snapping background/border styles across buttons on click.
+ * Smooth GPU-composited sliding royal-blue glass capsule bar.
+ * Moves a single active capsule via translate3d() + width across any
+ * filter pills, nav tabs, or match sections.
  */
-export default function SlidingFilterBar({ items, value, onChange, ariaLabel = 'Filter options' }) {
+export default function SlidingFilterBar({
+  items,
+  value,
+  onChange,
+  ariaLabel = 'Filter options',
+  compact = false,
+}) {
   const trackRef = useRef(null)
   const btnRefs = useRef({})
   const hasMountedRef = useRef(false)
@@ -33,7 +39,6 @@ export default function SlidingFilterBar({ items, value, onChange, ariaLabel = '
   useEffect(() => {
     const onResize = () => measure(false)
     window.addEventListener('resize', onResize)
-    // Also re-measure once webfonts settle so width is pixel-exact
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => measure(false)).catch(() => {})
     }
@@ -50,7 +55,7 @@ export default function SlidingFilterBar({ items, value, onChange, ariaLabel = '
         ref={trackRef}
         className="glass-bar relative inline-flex items-center gap-0.5 rounded-full p-1 min-w-max"
       >
-        {/* Single sliding #007AFF glass capsule */}
+        {/* Single dragging royal-blue glass capsule */}
         <span
           aria-hidden="true"
           className="pill-sliding-thumb"
@@ -59,7 +64,7 @@ export default function SlidingFilterBar({ items, value, onChange, ariaLabel = '
             width: `${thumb.width}px`,
             transform: `translate3d(${thumb.left}px, 0, 0)`,
             transition: thumb.animate
-              ? 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease'
+              ? 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), width 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease'
               : 'none',
           }}
         />
@@ -77,11 +82,12 @@ export default function SlidingFilterBar({ items, value, onChange, ariaLabel = '
               aria-selected={active}
               data-no-ripple="true"
               onClick={() => onChange(item.id)}
-              className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors duration-200 ${
-                active ? 'text-white' : 'text-[#aaaaaa] hover:text-white'
-              }`}
+              className={`relative z-10 inline-flex items-center gap-1.5 rounded-full font-semibold whitespace-nowrap cursor-pointer transition-colors duration-200 ${
+                compact ? 'px-2.5 py-1 text-[11.5px]' : 'px-3.5 py-1.5 text-xs'
+              } ${active ? 'text-white' : 'text-[#aaaaaa] hover:text-white'}`}
             >
-              {item.label}
+              {item.icon}
+              <span>{item.label}</span>
             </button>
           )
         })}

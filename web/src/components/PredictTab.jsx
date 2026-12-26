@@ -70,7 +70,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
         <button
           type="button"
           onClick={onOpenLogin}
-          className="px-5 py-2.5 rounded-[8px] bg-[#007aff] hover:bg-[#0062cc] text-white text-sm font-semibold transition cursor-pointer"
+          className="px-5 py-2.5 rounded-[8px] bg-[#1250c4] hover:bg-[#0d3f9e] text-white text-sm font-semibold transition cursor-pointer"
         >
           Sign in to predict
         </button>
@@ -90,7 +90,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
             className={`font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
               isLocked
                 ? 'bg-[#faf2dd] text-[#745d29]'
-                : 'bg-[#007aff]/15 text-[#4da3ff]'
+                : 'bg-[#1250c4]/15 text-[#689df6]'
             }`}
           >
             {isLocked ? 'LOCKED' : 'OPEN'}
@@ -98,7 +98,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
         </div>
 
         <div className="rounded-xl bg-[#15151a] dark:bg-[#15151a] border border-[#23232a] dark:border-[#23232a] px-4 py-2.5 mb-4">
-          <span className="font-mono-label text-[11px] font-semibold uppercase tracking-wider text-[#4da3ff] dark:text-[#4da3ff]">
+          <span className="font-mono-label text-[11px] font-semibold uppercase tracking-wider text-[#689df6] dark:text-[#689df6]">
             INNINGS {innings} OVER {over}
           </span>
         </div>
@@ -115,7 +115,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
             role="status"
             className={`mb-4 rounded-xl px-3.5 py-2.5 text-xs font-medium border ${
               message.type === 'success'
-                ? 'bg-[#0d223d] border-emerald-200 text-[#4da3ff]'
+                ? 'bg-[#0b214d] border-emerald-200 text-[#689df6]'
                 : 'bg-[#f8e7ea] border-red-200 text-[#883b49]'
             }`}
           >
@@ -168,7 +168,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
                   onClick={() => setBucket(b.id)}
                   className={`w-full rounded-lg border px-4 py-3 flex items-center justify-between text-sm transition cursor-pointer ${
                     selected
-                      ? 'bg-[#0d223d] dark:bg-[#15151a] border-[#23232a] dark:border-[#2f2f38] text-[#4da3ff] dark:text-[#4da3ff] font-bold'
+                      ? 'bg-[#0b214d] dark:bg-[#15151a] border-[#23232a] dark:border-[#2f2f38] text-[#689df6] dark:text-[#689df6] font-bold'
                       : 'bg-white dark:bg-[#0f0f13] border-[#23232a] dark:border-[#23232a] text-[#ffffff] dark:text-white hover:bg-[#15151a] dark:hover:bg-[#15151a] font-medium'
                   }`}
                 >
@@ -189,7 +189,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
             className={`w-full rounded-xl py-2.5 text-sm font-semibold transition ${
               isLocked
                 ? 'bg-[#15151a] dark:bg-[#15151a] text-[#aaaaaa] dark:text-[#aaaaaa] cursor-not-allowed'
-                : 'bg-[#007aff] hover:bg-[#007aff] disabled:opacity-60 text-white cursor-pointer'
+                : 'bg-[#1250c4] hover:bg-[#1250c4] disabled:opacity-60 text-white cursor-pointer'
             }`}
           >
             {isLocked
@@ -211,7 +211,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
       <div className="rounded-[12px] border border-[#23232a] dark:border-[#23232a] bg-white dark:bg-[#0f0f13] px-[18px] py-[17px]">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-base font-bold text-[#ffffff] dark:text-white">Your picks</h3>
-          <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0d223d] dark:bg-[#15151a] text-[#4da3ff] dark:text-[#4da3ff]">
+          <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0b214d] dark:bg-[#15151a] text-[#689df6] dark:text-[#689df6]">
             GAME #{gameNo}
           </span>
         </div>
@@ -240,7 +240,7 @@ export default function PredictTab({ matchId, gameNo, user, onOpenLogin, onPredi
                   className={`font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 ${
                     p.points == null
                       ? 'bg-[#faf2dd] text-[#745d29]'
-                      : 'bg-[#007aff]/15 text-[#4da3ff]'
+                      : 'bg-[#1250c4]/15 text-[#689df6]'
                   }`}
                 >
                   {p.points == null ? 'PENDING' : `${p.points} PTS`}

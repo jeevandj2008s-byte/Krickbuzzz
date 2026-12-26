@@ -2,8 +2,8 @@ import RunsChart from './RunsChart'
 
 function ballChip(ball) {
   if (ball.wicket) return { label: 'W', cls: 'bg-[#f8e7ea] text-[#883b49] dark:bg-red-950/70 dark:text-red-200' }
-  if (ball.runs_bat === 6) return { label: '6', cls: 'bg-[#007aff] text-white' }
-  if (ball.runs_bat === 4) return { label: '4', cls: 'bg-[#007aff]/15 text-[#4da3ff] dark:bg-[#0d223d] dark:text-[#4da3ff]' }
+  if (ball.runs_bat === 6) return { label: '6', cls: 'bg-[#1250c4] text-white' }
+  if (ball.runs_bat === 4) return { label: '4', cls: 'bg-[#1250c4]/15 text-[#689df6] dark:bg-[#0b214d] dark:text-[#689df6]' }
   if (ball.extra_type === 'wide') return { label: 'Wd', cls: 'bg-[#15151a] text-[#aaaaaa] dark:bg-[#15151a] dark:text-[#aaaaaa]' }
   if (ball.extra_type === 'noball') return { label: 'Nb', cls: 'bg-[#faf2dd] text-[#745d29] dark:bg-amber-950/70 dark:text-amber-200' }
   if (ball.total_runs === 0) return { label: '0', cls: 'bg-[#15151a] text-[#aaaaaa] dark:bg-[#15151a] dark:text-[#aaaaaa]' }
@@ -29,7 +29,7 @@ export default function FeedTab({
             <h3 className="text-[21px] font-bold leading-[28px] text-[#ffffff] dark:text-white">
               Ball-by-ball
             </h3>
-            <span className="font-mono-label text-[10px] font-semibold uppercase leading-[13px] px-[9px] py-[4px] rounded-[24px] bg-[#0d223d] dark:bg-[#15151a] text-[#4da3ff] dark:text-[#4da3ff]">
+            <span className="font-mono-label text-[10px] font-semibold uppercase leading-[13px] px-[9px] py-[4px] rounded-[24px] bg-[#0b214d] dark:bg-[#15151a] text-[#689df6] dark:text-[#689df6]">
               LATEST FIRST
             </span>
           </div>
@@ -64,7 +64,7 @@ export default function FeedTab({
                           {ball.bowler} to {ball.batter}
                         </span>
                         {idx === 0 && latest?.commentarySource?.startsWith('ai') && (
-                          <span className="font-mono-label text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#007aff]/15 text-[#4da3ff]">
+                          <span className="font-mono-label text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-[#1250c4]/15 text-[#689df6]">
                             AI
                           </span>
                         )}
@@ -83,7 +83,7 @@ export default function FeedTab({
           <div className="px-[17px] py-[10px] border-t border-[#23232a] dark:border-[#23232a] bg-[#15151a] dark:bg-[#030305] flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs text-[#aaaaaa] dark:text-[#aaaaaa]">
               {replayNotice ? (
-                <strong className="text-[#4da3ff] dark:text-[#4da3ff]">{replayNotice}</strong>
+                <strong className="text-[#689df6] dark:text-[#689df6]">{replayNotice}</strong>
               ) : (
                 'Gap-free WebSocket replay active'
               )}
@@ -113,7 +113,7 @@ export default function FeedTab({
             </h3>
             {summaries.map((sum) => (
               <div key={`${sum.game_no}-${sum.innings}`} className="space-y-2">
-                <div className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#4da3ff] dark:text-[#4da3ff]">
+                <div className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#689df6] dark:text-[#689df6]">
                   INNINGS {sum.innings}
                 </div>
                 {sum.highlights.map((h, idx) => (

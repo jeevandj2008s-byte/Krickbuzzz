@@ -205,7 +205,7 @@ export default function PasswordReveal({
         aria-pressed={visible}
         aria-controls={id}
         title={visible ? 'Hide password' : 'Show password'}
-        className="absolute right-2 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center text-[#aaaaaa] dark:text-[#aaaaaa] hover:bg-[#0d223d] dark:hover:bg-[#15151a] hover:text-[#4da3ff] dark:hover:text-[#4da3ff] active:scale-90 transition-all cursor-pointer"
+        className="absolute right-2 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center text-[#aaaaaa] dark:text-[#aaaaaa] hover:bg-[#0b214d] dark:hover:bg-[#15151a] hover:text-[#689df6] dark:hover:text-[#689df6] active:scale-90 transition-all cursor-pointer"
       >
         <svg
           ref={svgRef}

@@ -122,8 +122,8 @@ function __OriginkitBase_DataPixelArc(props) {
   const {
     style,
     background = "#050507",
-    baseColor = "#003a7a",
-    accentColor = "#007aff",
+    baseColor = "#092b6e",
+    accentColor = "#1250c4",
     highlight = "#ffffff",
     density = 89,
     dotSize = 69,
@@ -247,25 +247,38 @@ function __OriginkitBase_DataPixelArc(props) {
       raf = requestAnimationFrame(render)
     }
 
-    const track = (e) => {
+    const trackPoint = (clientX, clientY) => {
       const r = canvas.getBoundingClientRect()
       if (r.width <= 0 || r.height <= 0) return
-      ptrRef.current.tx = clampN((e.clientX - r.left) / r.width, 0, 1)
-      ptrRef.current.ty = clampN((e.clientY - r.top) / r.height, 0, 1)
+      ptrRef.current.tx = clampN((clientX - r.left) / r.width, 0, 1)
+      ptrRef.current.ty = clampN((clientY - r.top) / r.height, 0, 1)
+    }
+    const track = (e) => trackPoint(e.clientX, e.clientY)
+    const trackTouch = (e) => {
+      const t = e.touches?.[0] || e.changedTouches?.[0]
+      if (t) trackPoint(t.clientX, t.clientY)
     }
     const onLeave = () => {
       ptrRef.current.tx = -1
       ptrRef.current.ty = -1
     }
-    window.addEventListener("pointermove", track)
+    window.addEventListener("pointermove", track, { passive: true })
+    window.addEventListener("pointerdown", track, { passive: true })
+    window.addEventListener("touchstart", trackTouch, { passive: true })
+    window.addEventListener("touchmove", trackTouch, { passive: true })
     window.addEventListener("pointerleave", onLeave)
+    window.addEventListener("touchend", onLeave)
 
     raf = requestAnimationFrame(render)
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener("pointermove", track)
+      window.removeEventListener("pointerdown", track)
+      window.removeEventListener("touchstart", trackTouch)
+      window.removeEventListener("touchmove", trackTouch)
       window.removeEventListener("pointerleave", onLeave)
+      window.removeEventListener("touchend", onLeave)
     }
   }, [])
 

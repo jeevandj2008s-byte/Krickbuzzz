@@ -155,7 +155,7 @@ export default function ProfileDrawer({
               <img
                 src={avatarSrc}
                 alt={draft.displayName || 'Profile'}
-                className="w-12 h-12 rounded-full object-cover ring-2 ring-[#007aff]/60 shrink-0"
+                className="w-12 h-12 rounded-full object-cover ring-2 ring-[#1250c4]/60 shrink-0"
               />
             ) : (
               <span className="w-12 h-12 rounded-full bg-white/10 text-white text-sm font-bold flex items-center justify-center ring-1 ring-white/20 shrink-0">
@@ -172,7 +172,7 @@ export default function ProfileDrawer({
                 {draft.displayName || (isGuestAccount ? 'Your Profile' : user?.name || 'Your Profile')}
               </h2>
               <div className="flex items-center gap-2 mt-1">
-                <label className="text-[11px] font-semibold text-[#4da3ff] hover:underline cursor-pointer">
+                <label className="text-[11px] font-semibold text-[#689df6] hover:underline cursor-pointer">
                   Upload photo
                   <input
                     type="file"
@@ -251,7 +251,7 @@ export default function ProfileDrawer({
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-semibold text-[#ffffff]">Favorite team</span>
-              <span className="text-xs text-[#4da3ff] font-semibold inline-flex items-center gap-1.5">
+              <span className="text-xs text-[#689df6] font-semibold inline-flex items-center gap-1.5">
                 <TeamBadge team={draft.favoriteTeam} size={18} />
                 {draft.favoriteTeam}
               </span>
@@ -266,7 +266,7 @@ export default function ProfileDrawer({
                     onClick={() => setDraft((d) => ({ ...d, favoriteTeam: team }))}
                     className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition cursor-pointer ${
                       selected
-                        ? 'bg-[#15151a] border-[#007aff] text-[#4da3ff]'
+                        ? 'bg-[#15151a] border-[#1250c4] text-[#689df6]'
                         : 'bg-[#0f0f13] border-[#23232a] text-[#aaaaaa] hover:border-[#2f2f38]'
                     }`}
                   >
@@ -286,7 +286,7 @@ export default function ProfileDrawer({
                 <p className="text-[11px] text-[#aaaaaa]">Choose what updates show in your bell feed.</p>
               </div>
               {permState === 'granted' ? (
-                <span className="font-mono-label text-[9px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#15151a] text-[#4da3ff]">
+                <span className="font-mono-label text-[9px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#15151a] text-[#689df6]">
                   Browser ON
                 </span>
               ) : permState === 'denied' ? (
@@ -297,7 +297,7 @@ export default function ProfileDrawer({
                 <button
                   type="button"
                   onClick={requestBrowserNotifications}
-                  className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#007aff] text-white cursor-pointer"
+                  className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#1250c4] text-white cursor-pointer"
                 >
                   Enable alerts
                 </button>
@@ -321,7 +321,7 @@ export default function ProfileDrawer({
                   type="checkbox"
                   checked={Boolean(draft[item.key])}
                   onChange={(e) => setDraft((d) => ({ ...d, [item.key]: e.target.checked }))}
-                  className="w-4 h-4 accent-[#007aff] cursor-pointer"
+                  className="w-4 h-4 accent-[#1250c4] cursor-pointer"
                 />
               </label>
             ))}
@@ -347,7 +347,7 @@ export default function ProfileDrawer({
                   onClose()
                   onOpenLogin()
                 }}
-                className="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#4da3ff] bg-[#15151a] border border-[#2f2f38] hover:bg-[#1f1f26] transition cursor-pointer"
+                className="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#689df6] bg-[#15151a] border border-[#2f2f38] hover:bg-[#1f1f26] transition cursor-pointer"
               >
                 Sign in / Sync account
               </button>
@@ -355,11 +355,11 @@ export default function ProfileDrawer({
 
             <div className="flex items-center gap-2 ml-auto">
               {savedNotice && (
-                <span className="text-xs font-semibold text-[#4da3ff]">Saved!</span>
+                <span className="text-xs font-semibold text-[#689df6]">Saved!</span>
               )}
               <button
                 type="submit"
-                className="px-5 py-2 rounded-lg bg-[#007aff] hover:bg-[#0062cc] text-white text-xs font-bold transition cursor-pointer"
+                className="px-5 py-2 rounded-lg bg-[#1250c4] hover:bg-[#0d3f9e] text-white text-xs font-bold transition cursor-pointer"
               >
                 Save profile
               </button>

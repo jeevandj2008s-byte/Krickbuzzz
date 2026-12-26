@@ -154,7 +154,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
         <div className="glass-surface rounded-2xl overflow-hidden">
           <div className="px-5 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4da3ff]">
+              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#689df6]">
                 MATCH SUMMARY
               </div>
               <h3 className="text-base font-bold text-white mt-0.5">Innings Totals</h3>
@@ -190,7 +190,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
                     {inn1.runs}/{inn1.wickets}
                   </td>
                   <td className="py-3.5 px-3 text-right text-[#aaaaaa] tabular-nums">{inn1.overs}</td>
-                  <td className="py-3.5 pl-3 pr-5 text-right text-[#4da3ff] font-semibold tabular-nums">
+                  <td className="py-3.5 pl-3 pr-5 text-right text-[#689df6] font-semibold tabular-nums">
                     {inn1.legal_balls > 0 ? (inn1.runs / (inn1.legal_balls / 6)).toFixed(2) : '0.00'}
                   </td>
                 </tr>
@@ -215,7 +215,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
                   <td className="py-3.5 px-3 text-right text-[#aaaaaa] tabular-nums">
                     {inn2.legal_balls > 0 || sb.current_innings === 2 ? inn2.overs : '—'}
                   </td>
-                  <td className="py-3.5 pl-3 pr-5 text-right text-[#4da3ff] font-semibold tabular-nums">
+                  <td className="py-3.5 pl-3 pr-5 text-right text-[#689df6] font-semibold tabular-nums">
                     {inn2.legal_balls > 0 ? (inn2.runs / (inn2.legal_balls / 6)).toFixed(2) : '—'}
                   </td>
                 </tr>
@@ -287,7 +287,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
                         <td className="py-3 pl-5 pr-3 font-semibold text-white whitespace-nowrap">
                           {bat.name}
                           {isActive && bat.name === sb.striker && (
-                            <span className="ml-1 text-[#4da3ff]" title="On strike">*</span>
+                            <span className="ml-1 text-[#689df6]" title="On strike">*</span>
                           )}
                         </td>
                         <td className="py-3 px-2.5 text-xs text-[#aaaaaa] whitespace-nowrap">
@@ -388,7 +388,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
                           <span className="inline-flex items-center gap-2">
                             {bw.name}
                             {isCurrent && (
-                              <span className="size-1.5 rounded-full bg-[#007aff]" title="Current bowler" />
+                              <span className="size-1.5 rounded-full bg-[#1250c4]" title="Current bowler" />
                             )}
                           </span>
                         </td>
@@ -404,7 +404,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
                         <td className={`py-3 px-2.5 text-right font-extrabold tabular-nums ${bw.wickets > 0 ? 'text-[#f2a2b0]' : 'text-white'}`}>
                           {bw.wickets}
                         </td>
-                        <td className="py-3 pl-2.5 pr-5 text-right text-[#4da3ff] font-semibold tabular-nums">
+                        <td className="py-3 pl-2.5 pr-5 text-right text-[#689df6] font-semibold tabular-nums">
                           {econ}
                         </td>
                       </tr>
@@ -423,7 +423,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
           <div className="flex items-center justify-between gap-2 mb-3">
             <h3 className="text-base font-bold text-white">Latest delivery</h3>
             {latestBall && (
-              <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0d223d] text-[#4da3ff] tabular-nums">
+              <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#0b214d] text-[#689df6] tabular-nums">
                 {latestBall.over}.{latestBall.ball_in_over} · {outcomeLabel(latestBall)}
               </span>
             )}
@@ -469,7 +469,7 @@ export default function ScorecardTab({ scoreboard, latestBall, balls = [] }) {
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <dt className="text-[#aaaaaa]">Current rate</dt>
-              <dd className="font-bold text-[#4da3ff]">{Number(sb.run_rate).toFixed(2)}</dd>
+              <dd className="font-bold text-[#689df6]">{Number(sb.run_rate).toFixed(2)}</dd>
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <dt className="text-[#aaaaaa]">Required rate</dt>

@@ -92,7 +92,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
           <span className="text-[17px] font-extrabold tracking-tight text-white">
             Krikbuzz
           </span>
-          <span className="font-mono-label text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#007aff] text-white">
+          <span className="font-mono-label text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1250c4] text-white">
             LIVE
           </span>
         </button>
@@ -115,7 +115,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
           {/* Left Glass Promo Card */}
           <div className="glass-surface rounded-[18px] text-white px-7 py-7 sm:px-8 sm:py-8 flex flex-col justify-between gap-6">
             <div>
-              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4da3ff] mb-2.5">
+              <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.16em] text-[#689df6] mb-2.5">
                 KRIKBUZZ LIVE
               </div>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] mb-3">
@@ -164,7 +164,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
                   key={item.title}
                   className="glass-bar rounded-xl px-3.5 py-2.5 flex items-start gap-3"
                 >
-                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-[#007aff]/15 text-[#4da3ff]">
+                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-[#1250c4]/15 text-[#689df6]">
                     {item.icon}
                   </span>
                   <div className="min-w-0">
@@ -186,7 +186,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
                   <TeamBadge team={preview?.team_b || 'Australia'} size={24} />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-mono-label text-[9.5px] font-semibold uppercase tracking-wider text-[#4da3ff] truncate">
+                  <div className="font-mono-label text-[9.5px] font-semibold uppercase tracking-wider text-[#689df6] truncate">
                     LIVE &nbsp;/&nbsp; {preview ? `${preview.team_a} VS ${preview.team_b}` : 'INDIA VS AUSTRALIA'}
                   </div>
                   <div className="text-xs font-bold text-white tabular-nums truncate">
@@ -196,7 +196,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
                   </div>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 font-mono-label text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#007aff] text-white shrink-0">
+              <span className="inline-flex items-center gap-1 font-mono-label text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1250c4] text-white shrink-0">
                 <span className="size-1.5 rounded-full bg-white" />
                 ON AIR
               </span>
@@ -315,7 +315,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
                 <button
                   type="button"
                   onClick={handleGoogleLogin}
-                  className="w-full flex items-center justify-center gap-2.5 rounded-xl border border-[#23232a] dark:border-[#2f2f38] bg-[#15151a] dark:bg-[#15151a] hover:bg-[#0d223d] dark:hover:bg-[#15151a] py-2.5 text-sm font-semibold text-[#ffffff] dark:text-white transition cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2.5 rounded-xl border border-[#23232a] dark:border-[#2f2f38] bg-[#15151a] dark:bg-[#15151a] hover:bg-[#0b214d] dark:hover:bg-[#15151a] py-2.5 text-sm font-semibold text-[#ffffff] dark:text-white transition cursor-pointer"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z" />
@@ -332,7 +332,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
                   <button
                     type="button"
                     onClick={() => { setMode('signup'); setError('') }}
-                    className="font-bold text-[#4da3ff] dark:text-[#4da3ff] hover:underline cursor-pointer"
+                    className="font-bold text-[#689df6] dark:text-[#689df6] hover:underline cursor-pointer"
                   >
                     Sign up
                   </button>
@@ -343,7 +343,7 @@ export default function AuthScreen({ onAuthenticated, onBackToScores, oauthError
                   <button
                     type="button"
                     onClick={() => { setMode('login'); setError('') }}
-                    className="font-bold text-[#4da3ff] dark:text-[#4da3ff] hover:underline cursor-pointer"
+                    className="font-bold text-[#689df6] dark:text-[#689df6] hover:underline cursor-pointer"
                   >
                     Sign in
                   </button>

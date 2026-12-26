@@ -333,7 +333,7 @@ export default function AskTab({ matchId }) {
       <div className="rounded-2xl border border-[#23232a] dark:border-[#23232a] bg-white dark:bg-[#0f0f13] p-5">
         <div className="flex items-center justify-between mb-1">
           <h3 className="text-lg font-bold text-[#ffffff] dark:text-white">Ask the match</h3>
-          <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0d223d] dark:bg-[#15151a] text-[#4da3ff] dark:text-[#4da3ff]">
+          <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0b214d] dark:bg-[#15151a] text-[#689df6] dark:text-[#689df6]">
             SQL GROUNDED
           </span>
         </div>
@@ -374,7 +374,7 @@ export default function AskTab({ matchId }) {
           <button
             type="submit"
             disabled={loading || recording || !question.trim()}
-            className="h-11 px-5 rounded-full bg-[#007aff] hover:bg-[#0062cc] disabled:opacity-50 text-white text-sm font-semibold cursor-pointer shrink-0"
+            className="h-11 px-5 rounded-full bg-[#1250c4] hover:bg-[#0d3f9e] disabled:opacity-50 text-white text-sm font-semibold cursor-pointer shrink-0"
           >
             {loading ? '...' : 'Ask'}
           </button>
@@ -413,7 +413,7 @@ export default function AskTab({ matchId }) {
               key={q}
               type="button"
               onClick={() => submitQuestion(q)}
-              className="text-xs font-medium px-3 py-1 rounded-full bg-[#15151a] dark:bg-[#15151a] border border-[#23232a] dark:border-[#2f2f38] hover:bg-[#007aff]/15 text-[#4da3ff] dark:text-[#4da3ff] transition cursor-pointer"
+              className="text-xs font-medium px-3 py-1 rounded-full bg-[#15151a] dark:bg-[#15151a] border border-[#23232a] dark:border-[#2f2f38] hover:bg-[#1250c4]/15 text-[#689df6] dark:text-[#689df6] transition cursor-pointer"
             >
               {q}
             </button>
@@ -452,7 +452,7 @@ export default function AskTab({ matchId }) {
                 onClick={() =>
                   setOpenProof((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                 }
-                className="text-xs font-bold text-[#4da3ff] dark:text-[#4da3ff] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#689df6] dark:text-[#689df6] hover:underline cursor-pointer"
               >
                 {openProof[item.id] ? 'Hide "How I know this"' : 'How I know this'}
               </button>

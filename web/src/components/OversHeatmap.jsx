@@ -10,16 +10,16 @@ function getCellStyle(slot) {
     return 'bg-[#f8e7ea] dark:bg-red-950/70 text-[#883b49] dark:text-red-200 border border-[#f0cbd2] dark:border-red-800'
   }
   if (slot.runs >= 6) {
-    return 'bg-[#007aff] text-white border border-[#007aff]'
+    return 'bg-[#1250c4] text-white border border-[#1250c4]'
   }
   if (slot.runs >= 4) {
-    return 'bg-[#007aff] text-white border border-[#0062cc]'
+    return 'bg-[#1250c4] text-white border border-[#0d3f9e]'
   }
   if (slot.runs >= 2) {
-    return 'bg-[#1f4e85] dark:bg-[#0d223d] text-[#4da3ff] dark:text-[#4da3ff] border border-[#007aff] dark:border-[#007aff]'
+    return 'bg-[#153a7a] dark:bg-[#0b214d] text-[#689df6] dark:text-[#689df6] border border-[#1250c4] dark:border-[#1250c4]'
   }
   if (slot.runs === 1) {
-    return 'bg-[#0d223d] dark:bg-[#15151a] text-[#4da3ff] dark:text-[#4da3ff] border border-[#23232a] dark:border-[#2f2f38]'
+    return 'bg-[#0b214d] dark:bg-[#15151a] text-[#689df6] dark:text-[#689df6] border border-[#23232a] dark:border-[#2f2f38]'
   }
   return 'bg-[#15151a] dark:bg-[#15151a] text-[#aaaaaa] dark:text-[#aaaaaa] border border-[#23232a] dark:border-[#23232a]'
 }
@@ -227,7 +227,7 @@ export default function OversHeatmap({ balls, scoreboard }) {
       {/* Header row */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#4da3ff] dark:text-[#4da3ff]">
+          <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#689df6] dark:text-[#689df6]">
             BALL-BY-BALL SCOREBOARD &nbsp;·&nbsp; INNINGS {innings}
           </div>
           <h2 className="text-[19px] font-bold leading-[25px] text-[#ffffff] dark:text-white mt-0.5">
@@ -252,7 +252,7 @@ export default function OversHeatmap({ balls, scoreboard }) {
                   }}
                   className={`px-3 py-1 text-xs font-semibold rounded-[6px] transition cursor-pointer ${
                     innings === n
-                      ? 'bg-[#0d223d] dark:bg-[#15151a] text-[#4da3ff] dark:text-[#4da3ff]'
+                      ? 'bg-[#0b214d] dark:bg-[#15151a] text-[#689df6] dark:text-[#689df6]'
                       : 'text-[#aaaaaa] dark:text-[#aaaaaa]'
                   }`}
                 >
@@ -285,7 +285,7 @@ export default function OversHeatmap({ balls, scoreboard }) {
       >
         {readout ? (
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#4da3ff] dark:text-[#4da3ff]">
+            <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#689df6] dark:text-[#689df6]">
               {readout.tag}
             </span>
             <span className={`text-sm font-bold ${readout.isWicket ? 'text-[#883b49] dark:text-red-300' : 'text-[#ffffff] dark:text-white'}`}>
@@ -322,15 +322,15 @@ export default function OversHeatmap({ balls, scoreboard }) {
           No run (0)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <i className="w-3 h-3 rounded-[3px] bg-[#0d223d] dark:bg-[#15151a] border border-[#23232a] dark:border-[#2f2f38]" />
+          <i className="w-3 h-3 rounded-[3px] bg-[#0b214d] dark:bg-[#15151a] border border-[#23232a] dark:border-[#2f2f38]" />
           1–3 runs
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <i className="w-3 h-3 rounded-[3px] bg-[#007aff] border border-[#0062cc]" />
+          <i className="w-3 h-3 rounded-[3px] bg-[#1250c4] border border-[#0d3f9e]" />
           Four (4)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <i className="w-3 h-3 rounded-[3px] bg-[#007aff]" />
+          <i className="w-3 h-3 rounded-[3px] bg-[#1250c4]" />
           Six (6)
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -383,7 +383,7 @@ export default function OversHeatmap({ balls, scoreboard }) {
               {/* Row label */}
               <span
                 className={`flex items-center justify-end pr-1.5 text-[11px] font-semibold tabular-nums transition-colors ${
-                  hot?.r === r ? 'text-[#4da3ff] dark:text-[#4da3ff]' : 'text-[#aaaaaa] dark:text-[#aaaaaa]'
+                  hot?.r === r ? 'text-[#689df6] dark:text-[#689df6]' : 'text-[#aaaaaa] dark:text-[#aaaaaa]'
                 }`}
               >
                 <span className="hidden sm:inline">Over {row.overNo}</span>
@@ -437,7 +437,7 @@ export default function OversHeatmap({ balls, scoreboard }) {
                 onClick={() => handleCellClick(r, TOTAL_COL)}
                 className={`h-9 sm:h-10 rounded-[6px] px-1 text-[11px] font-semibold tabular-nums flex flex-col items-center justify-center leading-tight border transition-all duration-150 cursor-pointer ${
                   row.started
-                    ? 'bg-[#0d223d]/70 dark:bg-[#15151a] border-[#23232a] dark:border-[#2f2f38] text-[#ffffff] dark:text-white'
+                    ? 'bg-[#0b214d]/70 dark:bg-[#15151a] border-[#23232a] dark:border-[#2f2f38] text-[#ffffff] dark:text-white'
                     : 'bg-[#15151a] dark:bg-[#15151a] border-[#23232a] dark:border-[#23232a] text-[#aaaaaa]'
                 } ${
                   (overSpan ? r === overSpan.lo || r === overSpan.hi : same(pinned, r, TOTAL_COL))
