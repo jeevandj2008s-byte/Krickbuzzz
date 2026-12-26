@@ -64,7 +64,7 @@ export default function SlidingFilterBar({
             width: `${thumb.width}px`,
             transform: `translate3d(${thumb.left}px, 0, 0)`,
             transition: thumb.animate
-              ? 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), width 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease'
+              ? 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), width 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease'
               : 'none',
           }}
         />
